@@ -81,12 +81,11 @@ class TickVisualizer:
                 transform=ax1.transAxes, fontsize=12, 
                 bbox=dict(boxstyle="round,pad=0.3", facecolor="white", alpha=0.8))
         
-        # 密度プロット
-        sns.hexbin(data=achieved_data, 
-                  x='time_taken_seconds', 
-                  y='tick_count',
+        # 密度プロット（matplotlibのhexbinを使用）
+        ax2.hexbin(achieved_data['time_taken_seconds'], 
+                  achieved_data['tick_count'],
                   gridsize=20,
-                  ax=ax2)
+                  cmap='Blues')
         ax2.set_xlabel('時間 (秒)')
         ax2.set_ylabel('Tick数')
         ax2.set_title('密度分布')

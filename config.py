@@ -16,8 +16,8 @@ DATA_PATHS = {
 
 # 分析パラメータ
 ANALYSIS_CONFIG = {
-    'TARGET_PIPS': 20,  # 目標pip数
-    'PIP_SIZE': 0.0001,  # 1pipのサイズ（USD/JPYの場合は0.01）
+    'TARGET_PIPS': 10,  # 目標pip数（10pipsに設定）
+    'PIP_SIZE': 0.01,  # 1pipのサイズ（USD/JPYの場合は0.01）
     'TIMEFRAMES': ['1T', '5T', '15T', '1H'],  # 分析時間枠
     'MIN_TICK_COUNT': 10,  # 最小Tick数
     'MAX_ANALYSIS_PERIOD': 3600  # 最大分析期間（秒）

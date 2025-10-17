@@ -60,7 +60,28 @@ def main():
             raw_files = [sample_path]
         
         # 最初のファイルを読み込み（複数ファイル対応も可能）
-        tick_data = data_loader.load_data(raw_files[0])
+        # カラムマッピングを定義（実際のデータ形式に合わせて）
+        columns_mapping = {
+            '<DATE>': 'date',
+            '<TIME>': 'time', 
+            '<BID>': 'bid',
+            '<ASK>': 'ask',
+            '<LAST>': 'last',
+            '<VOLUME>': 'volume'
+        }
+        
+        # CSVをタブ区切りで読み込み（より多くのデータを使用）
+        import pandas as pd
+        df = pd.read_csv(raw_files[0], sep='\t', nrows=200000)  # 200,000行を使用（より長い期間をカバー）
+        df = df.rename(columns=columns_mapping)
+        
+        # タイムスタンプと価格を作成
+        df['timestamp'] = pd.to_datetime(df['date'] + ' ' + df['time'])
+        df['price'] = (df['bid'] + df['ask']) / 2  # 中間価格を計算
+        
+        # 必要な列のみ選択
+        tick_data = df[['timestamp', 'price', 'bid', 'ask']].copy()
+        tick_data = tick_data.dropna()
         logger.info(f"データ読み込み完了: {len(tick_data)}件")
         
         # データ情報を表示

@@ -10,11 +10,22 @@ from .tick_analyzer import TickAnalyzer
 from .labeling import PipsLabeler
 from .correlation_analysis import CorrelationAnalyzer
 from .visualization import TickVisualizer
+from .prediction_models import (
+    TickPredictionModel, 
+    MarketVolatilityDetector, 
+    EAOptimizationFramework
+)
+from .data_manager import DataManager, AnalysisResumer
 
 __all__ = [
     'TickDataLoader',
     'TickAnalyzer', 
     'PipsLabeler',
     'CorrelationAnalyzer',
-    'TickVisualizer'
+    'TickVisualizer',
+    'TickPredictionModel',
+    'MarketVolatilityDetector',
+    'EAOptimizationFramework',
+    'DataManager',
+    'AnalysisResumer'
 ]

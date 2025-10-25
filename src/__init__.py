@@ -7,6 +7,7 @@ __author__ = "TickStat Project"
 
 from .data_loader import TickDataLoader
 from .tick_analyzer import TickAnalyzer
+from .tick_pattern_analyzer import TickPatternAnalyzer
 from .labeling import PipsLabeler
 from .correlation_analysis import CorrelationAnalyzer
 from .visualization import TickVisualizer
@@ -19,7 +20,8 @@ from .data_manager import DataManager, AnalysisResumer
 
 __all__ = [
     'TickDataLoader',
-    'TickAnalyzer', 
+    'TickAnalyzer',
+    'TickPatternAnalyzer',
     'PipsLabeler',
     'CorrelationAnalyzer',
     'TickVisualizer',

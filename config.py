@@ -11,7 +11,8 @@ PROJECT_ROOT = Path(__file__).parent
 DATA_PATHS = {
     'raw': PROJECT_ROOT / 'data' / 'raw',
     'processed': PROJECT_ROOT / 'data' / 'processed',
-    'output': PROJECT_ROOT / 'data' / 'output'
+    'output': PROJECT_ROOT / 'data' / 'output',
+    'logs': PROJECT_ROOT / 'logs'
 }
 
 # 分析パラメータ
@@ -90,7 +91,7 @@ def ensure_directories():
     for path in DATA_PATHS.values():
         path.mkdir(parents=True, exist_ok=True)
     
-    # ログディレクトリも作成
+    # ログディレクトリも作成（既にDATA_PATHSに含まれているが念のため）
     LOG_CONFIG['file'].parent.mkdir(parents=True, exist_ok=True)
 
 if __name__ == "__main__":
